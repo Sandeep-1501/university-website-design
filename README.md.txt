@@ -18,6 +18,6 @@ Project Structure
 - css/ (Stylesheet)
 - images/ (All images)
 
-## Author
+Author
 - Sandeep Singh
 
