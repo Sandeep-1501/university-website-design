@@ -1,0 +1,377 @@
+<head>
+    <style>
+        body{ font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #ba1919;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            text-decoration: underline;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: auto auto auto auto auto auto;
+            gap:40px 40px;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            max-width: 100%;
+            max-height: 100px;
+            object-fit: contain;
+        }
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .aa h1{
+            font-size: 40px;
+            color: #333;
+            text-decoration: underline;
+        }
+        /* Hero Section */
+        .hero {
+            background: url('') no-repeat center center/cover;
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ba1919;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color:#333;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 1s;
+        }
+
+        /* Arena Overview Section */
+        .arena-overview {
+            background-color: white;
+            padding: 50px 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 1.5s;
+        }
+
+        .arena-overview h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .arena-overview p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .sports-facilities .facility-item {
+                margin: 10px 0;
+            }
+
+            .sports-facilities .facility-item h3 {
+                font-size: 1.5rem;
+            }
+
+            .sports-facilities .facility-item p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .aa { 
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .aa h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+            animation: slideIn 1.5s ease-out;
+            text-decoration: underline;
+        }
+        
+        /* Food Place Section */
+        .food-place {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .food-place div {
+            width: 29%;
+            background-color: #fff;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .food-place div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .food-place img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .food-place h3 {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .food-place p {
+            font-size: 1rem;
+            color: #777;
+        }
+          /* Footer Section */
+          footer {
+            background-color: #ba1919;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+
+    </style>
+    <title>Placement Cell</title>
+</head>
+<body>
+        <!-- Header Section -->
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">HOME</a></li>
+                    <li><a href="square-one.html">SQUARE ONE</a></li>
+                    <li><a href="botanical-garden.html">HERBAL GARDEN</a></li>
+                    <li><a href="sports-arena.html">SPORTS ARENA</a></li>
+                    <li><a href="library.html">LIBRARY</a></li>
+                    <li><a href="ceed.html">CEED</a></li>
+                    <li><a href="dispensary.html">HEALTHCARE</a></li>
+                    <li><a href="pc.html">PLACEMENTS</a></li>
+                </ul>
+            </nav>
+        </header>
+
+         <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Chitkara University</h1>
+            <p>Chitkara University Has A Path Breaking Recruitment Record For Graduates From Various Academic Programs. We offer our students comprehensive opportunities to occupy themselves with questions around their career planning right from the beginning of their studies. A broadly diversified choice of career activities accompanies them during their studies and offers numerous networking opportunities with company representatives and alumni.</p>
+        </div>
+    </section>
+    <div class="aa">
+        <h1>Explore Your Potential </h1>
+     </div>
+    <section class="food-place"> 
+        <div>
+            <img src="../IMAGES/p1.jpg" alt="Healthy Snacks"> 
+        </div>
+        <div>
+            <img src="../IMAGES/p2.jpg" alt="Global Cuisines">  
+        </div>
+        <div>
+            <img src="../IMAGES/p3.jpg" alt="Beverages & Smoothies">    
+        </div>
+        <div>
+            <img src="../IMAGES/qwe.jpg" alt="Healthy Snacks">
+        </div>
+        <div>
+            <img src="../IMAGES/p5.jpg" alt="Global Cuisines">      
+        </div>
+        <div>
+            <img src="../IMAGES/p6.jpg" alt="Beverages & Smoothies">
+        </div>
+    </section>
+   
+
+    <!-- Arena Overview Section -->
+    <section class="arena-overview">
+        <div class="section-content">
+            <h2 style="text-decoration: underline;">Our Mission</h2>
+            <p>We provide specially designed training programs to the students to improve their employability skills and to prepare them to face the interview boards. We have qualified in-house trainers providing students training in Verbal Ability, Communication Skills, Behavioural Skills, IT Skills & Aptitude Training, and Group Discussion & Interview Preparation.</p>
+            <p>Real world learning is an integral part of our programs which complements what a student learns in the classroom with practical experience on the ground. To ensure our students are hands-on and get exposed to industry during their study, they are required to go for summer or winter internships for 6 months to 1 year.</p>
+            </div>
+    </section>
+
+
+    <section class="aa">
+        <h1 class="gallery-title">Our Recruiters & Collaboration</h1>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://www.carlogos.org/logo/Tata-Group-logo-3840x2160.png" alt="Startup Logo 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://static.vecteezy.com/system/resources/previews/020/190/476/non_2x/infosys-logo-infosys-icon-free-free-vector.jpg" alt="Startup Logo 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://static.vecteezy.com/system/resources/previews/029/284/964/original/google-logo-on-transparent-background-popular-search-engine-google-logotype-symbol-icon-google-sign-stock-free-vector.jpg" alt="Startup Logo 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://logos-world.net/wp-content/uploads/2021/11/Meta-Emblem.png" alt="Startup Logo 4">
+            </div>
+            <div class="gallery-item">
+                <img src="https://brandlogos.net/wp-content/uploads/2020/11/hp-logo.png" alt="Startup Logo 5">
+            </div>
+            <div class="gallery-item">
+                <img src="https://static.vecteezy.com/system/resources/previews/021/671/838/original/acer-logo-transparent-free-png.png" alt="Startup Logo 6">
+            </div>
+            <div class="gallery-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dell_logo_2016.svg/1200px-Dell_logo_2016.svg.png" alt="Startup Logo 7">
+            </div>
+            <div class="gallery-item">
+                <img src="https://pngimg.com/uploads/apple_logo/apple_logo_PNG19664.png" alt="Startup Logo 8">
+            </div>
+            <div class="gallery-item">
+                <img src="https://brandlogos.net/wp-content/uploads/2021/05/realme-logo.png" alt="Startup Logo 9">
+            </div>
+            <div class="gallery-item">
+                <img src="https://static.vecteezy.com/system/resources/previews/020/336/024/original/maruti-logo-maruti-icon-free-free-vector.jpg" alt="Startup Logo 10">
+            </div>
+            <div class="gallery-item">
+                <img src="https://logodownload.org/wp-content/uploads/2014/09/renault-logo-6.png" alt="Startup Logo 11">
+            </div>
+            <div class="gallery-item">
+                <img src="https://awards.brandingforum.org/wp-content/uploads/2020/12/Milton-Logo-JPEG-scaled.jpg" alt="Startup Logo 12">
+            </div>
+            <div class="gallery-item">
+                <img src="https://pluspng.com/img-png/xiaomi-png-new-svg-image-2000.png" alt="Startup Logo 13">
+            </div>
+            <div class="gallery-item">
+                <img src="https://static.vecteezy.com/system/resources/previews/020/336/197/original/samsung-logo-samsung-icon-free-free-vector.jpg" alt="Startup Logo 14">
+            </div>
+            <div class="gallery-item">
+                <img src="https://logos-world.net/wp-content/uploads/2020/12/Hero-Logo.png" alt="Startup Logo 15">
+            </div>
+            <div class="gallery-item">
+                <img src="https://listcarbrands.com/wp-content/uploads/2017/11/Bajaj-logo.jpg" alt="Startup Logo 16">
+            </div>
+            <div class="gallery-item">
+                <img src="https://logos-world.net/wp-content/uploads/2021/03/Honda-Logo-2000-present.png" alt="Startup Logo 17">
+            </div>
+            <div class="gallery-item">
+                <img src="https://logos-download.com/wp-content/uploads/2016/02/BMW_logo_blue.png" alt="Startup Logo 18">
+            </div>
+            
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2024 Chitkara University | All Rights Reserved</p>
+    </footer>
+</body>

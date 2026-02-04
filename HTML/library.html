@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - Chitkara University</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #ba1919;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+           
+            text-decoration: underline;
+           
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('hero-library.jpg') no-repeat center center/cover;
+            
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out forwards, backgroundColorChange 2s ease-out forwards;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 0.5s forwards;
+        }
+
+        /* Library Details Section */
+        .library-details {
+            background-color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .library-details h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 1s forwards, backgroundColorChange 2s ease-out 1s forwards;
+        }
+
+        .library-details p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 1.5s forwards;
+        }
+
+        /* Library Collection Section */
+        .library-collection {
+            padding: 50px 20px;
+            background-color: #f7f7f7;
+            text-align: center;
+        }
+
+        .library-collection h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: white;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 2s forwards, backgroundColorChange 2s ease-out 2s forwards;
+        }
+
+        .library-collection .collection-item {
+            background-color: white;
+            margin: 20px 0;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 2.5s forwards;
+        }
+
+        .library-collection .collection-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .library-collection .collection-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .library-collection .collection-item p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Testimonials Section */
+        .student-testimonials {
+            background-color: white;
+            padding: 50px 20px;
+        }
+
+        .student-testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .student-testimonials blockquote {
+            font-size: 1.2rem;
+            color: #555;
+            border-left: 5px solid #4CAF50;
+            padding-left: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            font-style: italic;
+        }
+
+        .student-testimonials strong {
+            color: #333;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #ba1919;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            
+        }
+        .food-place {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .food-place div {
+            width: 29%;
+            background-color: #fff;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .food-place div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .food-place img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .food-place h3 {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .food-place p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .library-collection .collection-item {
+                margin: 10px 0;
+            }
+
+            .student-testimonials blockquote {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes moveInLeft {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes backgroundColorChange {
+            0% {
+                background-color: transparent; /* initial transparent background */
+            }
+            100% {
+                background-color: #ba1919; /* bright color */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="square-one.html">SQUARE ONE</a></li>
+                <li><a href="botanical-garden.html">HERBAL GARDEN</a></li>
+                <li><a href="sports-arena.html">SPORTS ARENA</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="ceed.html">CEED</a></li>
+                <li><a href="dispensary.html">HEALTHCARE</a></li>
+                <li><a href="pc.html">PLACEMENTS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Library at Chitkara University</h1>
+            <p>Explore our extensive collection of books, research journals, and digital resources to enhance your academic journey.</p>
+        </div>
+    </section>
+
+    <!-- Library Details Section -->
+    <section class="library-details">
+        <div class="section-content">
+            <h2 style="text-decoration: underline;">About the Library</h2>
+            <p>The Chitkara University Library is a central hub for students, faculty, and researchers, offering a range of resources designed to support academic success. With a collection of over 50,000 books and numerous online databases, our library provides an ideal environment for study, research, and learning.</p>
+        </div>
+    </section>
+
+    <!-- Library Collection Section -->
+    <section class="library-collection">
+        <div class="section-content">
+            <h2 style="text-decoration:underline;">Our Library Collection</h2>
+            <div class="collection-item">
+                <h3>Books</h3>
+                <p>Our library has an extensive collection of textbooks, reference books, and academic resources across multiple disciplines including engineering, management, medical sciences, humanities, and more.</p>
+            </div>
+            <div class="collection-item">
+                <h3>Journals and Magazines</h3>
+                <p>The library subscribes to numerous national and international journals, covering a wide range of academic fields. From the latest technological advancements to current trends in business.</p>
+            </div>
+            <div class="collection-item">
+                <h3>Digital Resources</h3>
+                <p>Our digital library provides online access to thousands of research papers, e-books, and databases. With remote access available, students and faculty can conveniently access resources from anywhere, anytime.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="food-place">
+        
+        <div>
+            <img src="../IMAGES/L1.jpg" alt="Healthy Snacks">
+            <h3>LIBRARY</h3>
+            <p>A library is a collection of books, and possibly other materials and media, that is accessible for use by its members and members of allied institutions.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/L2.jpg" alt="Global Cuisines">
+            <h3>CONSTITUION OF INDIA</h3>
+            <p>The Constitution of India, as the fundamental law of the land, embodies the values, principles, and governance framework of our country. </p>
+        </div>
+        <div>
+            <img src="../IMAGES/L3.jpg" alt="Beverages & Smoothies">
+            <h3>STUDY-AREA</h3>
+            <p>The study area is sometimes referred to as a study site in research, some higher institutions refer to the description of the study area as the profile of the study area.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/L4.jpg" alt="Healthy Snacks">
+            <h3>NEW ARRIVALS</h3>
+            <p>Books with the special edition can be easily available in the library in our different section.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/L5.jpg" alt="Global Cuisines">
+            <h3>RARE BOOKS</h3>
+            <p>First editions tend to be considered “rare” as a generality because the first printing of a book represents only a small number of the total number of copies that are printed.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/L10.jpg" alt="Beverages & Smoothies">
+            <h3>DIGITAL & ALGORITHMS</h3>
+            <p>An algorithm is a set of defined steps designed to perform a specific objective. </p>
+        </div>
+        <div>
+            <img src="../IMAGES/L7.jpg" alt="Healthy Snacks">
+            <h3>CIVIL ENGINEERING</h3>
+            <p>Civil engineering is a professional engineering discipline that deals with the design, construction, and maintenance of the physical and naturally built environment, including public works such as roads, bridges, canals, dams.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/L8.jpg" alt="Global Cuisines">
+            <h3>COMPUTER SCIENCE</h3>
+            <p>Structure and Interpretation of Computer Programs. Harold Abelson and Gerald Jay. Code. The Hidden Language of Computer Hardware and Software.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/L9.jpg" alt="Beverages & Smoothies">
+            <h3>MAGAZINES</h3>
+            <p>Magazine is a periodical publication, generally published on a regular schedule (often weekly or monthly), containing a variety of content.</p>
+        </div>
+    </section>
+
+
+    <!-- Testimonials Section -->
+    <section class="student-testimonials">
+        <div class="section-content">
+            <h2>What Our Students Say</h2>
+            <blockquote>
+                "The library is a wonderful place for both study and research. I can always find the resources I need for my projects, and the peaceful environment helps me focus." - <strong>SAHIL</strong>, Engineering Student
+            </blockquote>
+            <blockquote>
+                "I love the variety of digital resources available! It’s so convenient to access journals and books online, which makes my research work much easier." - <strong>SAKSHAM THAKUR</strong>, Engineering Student
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Chitkara University | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

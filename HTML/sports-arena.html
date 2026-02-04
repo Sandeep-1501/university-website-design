@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Arena - Chitkara University</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #ba1919;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('sports-hero.jpg') no-repeat center center/cover;
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ba1919;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color:#333;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 1s;
+        }
+
+        /* Arena Overview Section */
+        .arena-overview {
+            background-color: white;
+            padding: 50px 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 1.5s;
+        }
+
+        .arena-overview h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .arena-overview p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Sports Facilities Section */
+        .sports-facilities {
+            padding: 50px 20px;
+            background-color: #f7f7f7;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 2s;
+        }
+
+        .sports-facilities h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .sports-facilities .facility-item {
+            background-color: white;
+            margin: 20px 0;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 2.5s;
+        }
+
+        .sports-facilities .facility-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .sports-facilities .facility-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .sports-facilities .facility-item p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Photo Gallery Section */
+        .photo-gallery {
+            padding: 50px 20px;
+            background-color: white;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 3s;
+        }
+
+        .photo-gallery h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }  
+        /* Footer Section */
+        footer {
+            background-color: #ba1919;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .food-place {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .food-place div {
+            width: 29%;
+            background-color: #fff;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .food-place div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .food-place img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .food-place h3 {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .food-place p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .sports-facilities .facility-item {
+                margin: 10px 0;
+            }
+
+            .sports-facilities .facility-item h3 {
+                font-size: 1.5rem;
+            }
+
+            .sports-facilities .facility-item p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="square-one.html">SQUARE ONE</a></li>
+                <li><a href="botanical-garden.html">HERBAL GARDEN</a></li>
+                <li><a href="sports-arena.html">SPORTS ARENA</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="ceed.html">CEED</a></li>
+                <li><a href="dispensary.html">HEALTHCARE</a></li>
+                <li><a href="pc.html">PLACEMENTS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sports Arena</h1>
+            <p>Explore our state-of-the-art facilities designed to nurture athletic excellence and promote fitness.</p>
+        </div>
+    </section>
+
+    <!-- Arena Overview Section -->
+    <section class="arena-overview">
+        <div class="section-content">
+            <h2 style="text-decoration: underline;">About the Sports Arena</h2>
+            <p>The Sports Arena at Chitkara University is more than just a sports facility. It is the heart of athletic activities, offering both indoor and outdoor spaces equipped with the latest amenities. The arena is designed to host various sports events, ranging from competitive sports to recreational activities. Whether you're a professional athlete or a fitness enthusiast, our arena is here to support your passion for sports and physical wellness.</p>
+            <p>Our modern facilities include a well-maintained track and field, tennis courts, basketball courts, a swimming pool, and more. Additionally, we have dedicated spaces for group fitness, yoga, and even a gymnasium equipped with cutting-edge fitness equipment.</p>
+        </div>
+    </section>
+
+    <section class="food-place">
+        
+        <div>
+            <img src="../IMAGES/S4.jpg" alt="Healthy Snacks">
+            <h3>Table Tennis</h3>
+            <p>Table tennis is a racket sport derived from tennis but distinguished by its playing surface being atop a stationary table, rather than the court on which players stand</p>
+        </div>
+        <div>
+            <img src="../IMAGES/S3.jpg" alt="Global Cuisines">
+            <h3>8 Ball Pool</h3>
+            <p> 8 Ball Pool allows players to play pool against others online in a variety of modes, including 9 ball. 8 Ball Pool is a two-dimensional pool simulator game.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/S1.jpg" alt="Beverages & Smoothies">
+            <h3>Badminton Court</h3>
+            <p>Badminton is an indoor sport played by two opposing players or two pairs who use a shuttlecock during a rally to try to land it on their opponents court or force an error. A match is played in a best-of-three games format.</p>
+        </div>
+    </section>
+
+  
+    <!-- Sports Facilities Section -->
+    <section class="sports-facilities">
+        <div class="section-content">
+            <h2 style="text-decoration: underline;">Sports Facilities</h2>
+            <div class="facility-item">
+                <h3>Outdoor Sports</h3>
+                <p>Our outdoor sports facilities include a professional track and field, football field, tennis courts, and cricket ground. These spaces are used for both inter-college competitions and student activities.</p>
+            </div>
+            <div class="facility-item">
+                <h3>Indoor Sports</h3>
+                <p>The indoor courts are equipped for badminton, table tennis, basketball, and volleyball. Our indoor gymnasium is designed to help students achieve peak fitness and engage in physical training throughout the year.</p>
+            </div>
+            <div class="facility-item">
+                <h3>Promote Inclusivity</h3>
+                <p>The practice of creating environments where everyone feels valued, respected, and included, regardless of their background, identity, or characteristics. Here are some ways to promote inclusivit</p>
+            </div>
+        </div>
+    </section>
+    <section class="food-place">
+        
+        <div>
+            <img src="../IMAGES/S5.jpg" alt="Healthy Snacks">
+            <h3>Sports Office</h3>
+           <p>The Sports Office Administrator is the backbone of what Sports Office brings to our clients. We pride our administrators on being excellent communicators, technically astute, with outstanding project management and organization skills.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/S2.jpg" alt="Global Cuisines">
+            <h3>Physical Fitness</h3>
+            <p>A gym isn’t just a place for exercise; it’s the place you go to unwind, socialize, and work out. The gym is a whole experience.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/S7.jpg" alt="Beverages & Smoothies">
+            <h3>Awards & Collections</h3>
+            <p>Certificate wording is just a few sentences in which you must fit all the most critical information about the certification. This section describes what the certificate is all about and what its recipients achieve by receiving it.</p>
+        </div>
+    </section>
+
+   
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Chitkara University | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

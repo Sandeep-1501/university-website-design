@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitkara University - Himachal Pradesh</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: #ba1919;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('hero-image.jpg') no-repeat center center/cover;
+            
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #ba1919;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            color: #333;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #fff;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 50px 20px;
+            background-color: #f7f7f7;
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .features .feature-item {
+            margin: 20px;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .features .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .features .feature-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .features .feature-item p {
+            font-size: 1rem;
+            color: #777;
+        }
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #fff;
+            padding: 50px 20px;
+        }
+
+        .testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .testimonials blockquote {
+            font-size: 1.2rem;
+            color: #555;
+            border-left: 5px solid #4CAF50;
+            padding-left: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            font-style: italic;
+        }
+
+        .testimonials strong {
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ba1919;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .food-place {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .food-place div {
+            width: 29%;
+            background-color: #fff;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .food-place div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .food-place img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .food-place h3 {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .food-place p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .features .feature-item {
+                margin: 10px 0;
+            }
+
+            .testimonials blockquote {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="square-one.html">SQUARE ONE</a></li>
+                <li><a href="botanical-garden.html">HERBAL GARDEN</a></li>
+                <li><a href="sports-arena.html">SPORTS ARENA</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="ceed.html">CEED</a></li>
+                <li><a href="dispensary.html">HEALTHCARE</a></li>
+                <li><a href="pc.html">PLACEMENTS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Chitkara University</h1>
+            <p>Explore our beautiful campus in Himachal Pradesh with cutting-edge facilities, a vibrant community, and opportunities for all-round development.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="section-content">
+            <h2>About Chitkara University, Himachal Pradesh</h2>
+            <p>Chitkara University, Himachal Pradesh, is one of India's leading educational institutions, known for its academic excellence and global exposure. Established in 2010, it is located in the picturesque hills of Himachal Pradesh, offering a serene and conducive environment for learning.</p>
+            <p>The university offers a variety of undergraduate, postgraduate, and doctoral programs in multiple disciplines, including Engineering, Management, Arts, Science, and more. The state-of-the-art infrastructure, experienced faculty, and industry connections make Chitkara University a top choice for students.</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-content">
+            <h2>Why Choose Chitkara University?</h2>
+            <div class="feature-item">
+                <h3>Academic Excellence</h3>
+                <p>We offer world-class education with highly qualified faculty, a wide range of academic programs, and cutting-edge research opportunities.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Vibrant Campus Life</h3>
+                <p>Our campus provides a rich culture of activities, clubs, sports, and events that foster holistic development.</p>
+            </div>
+            <div class="feature-item">
+                <h3>State-of-the-Art Facilities</h3>
+                <p>The university offers modern classrooms, laboratories, libraries, sports complexes, and more to enhance learning and growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery -->
+    <section class="food-place">
+        <div>
+            <img src="../IMAGES/AA1.jpg" alt="Healthy Snacks">
+            <h3>Sustainable Development</h3>
+            <p>The 17 SDGs are integrated—that is, Sustainable Development Goals recognize that action in one area will affect outcomes in others, and that development must balance social, economic, and environmental sustainability.</p>
+           
+        </div>
+        <div>
+            <img src="../IMAGES/murti.jpg" alt="Global Cuisines">
+            <h3>Paranomic View</h3>
+            <p>Always, everywhere God is present, and always He seeks to discover Himself to each one.The greater your knowledge of the goodness and grace of God on your life, the more likely you are to praise Him in the storm.</p>
+           
+        </div>
+        <div>
+            <img src="../IMAGES/dustbin.jpg" alt="Beverages & Smoothies">
+            <h3>Environmental Development</h3>
+            <p>The university's Green Campus Policy aims to create a sustainable and climate-friendly environment for the campus community.The university has a Centre for Water Sciences that analyzes water quality for domestic, irrigation, industrial, and construction purposes.</p>
+           
+        </div>
+    </section>
+
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-content">
+            <h2>Student Testimonials</h2>
+            <blockquote>
+                "Chitkara University provided me with an environment to excel both academically and personally. The exposure to various international opportunities has been invaluable." - <strong>SAKSHAM THAKUR</strong>, Computer Science Student
+            </blockquote>
+            <blockquote>
+                "I experienced immense growth at Chitkara. The faculty and campus resources were always supportive of my learning journey." - <strong>SAKSHAM RANA</strong>, Engineering Student
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Chitkara University | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - Chitkara University</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #ba1919;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+           
+            text-decoration: underline;
+           
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('hero-library.jpg') no-repeat center center/cover;
+            
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out forwards, backgroundColorChange 2s ease-out forwards;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 0.5s forwards;
+        }
+
+        /* Library Details Section */
+        .library-details {
+            background-color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .library-details h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 1s forwards, backgroundColorChange 2s ease-out 1s forwards;
+        }
+
+        .library-details p {
+            text-align: left;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 1.5s forwards;
+        }
+
+        /* Library Collection Section */
+        .library-collection {
+            padding: 50px 20px;
+            background-color: #f7f7f7;
+            text-align: center;
+        }
+
+        .library-collection h2 {
+            font-size: 2.9rem;
+            margin-bottom: 30px;
+            color: white;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 2s forwards, backgroundColorChange 2s ease-out 2s forwards;
+        }
+
+        .library-collection .collection-item {
+            background-color: white;
+            margin: 20px 0;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            opacity: 0;
+            animation: moveInLeft 2s ease-out 2.5s forwards;
+        }
+
+        .library-collection .collection-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .library-collection .collection-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .library-collection .collection-item p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #ba1919;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            
+        }
+        .food-place {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .food-place div {
+            width: 29%;
+            background-color: #fff;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .food-place div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .food-place img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .food-place h3 {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .food-place p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .library-collection .collection-item {
+                margin: 10px 0;
+            }
+
+            .student-testimonials blockquote {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes moveInLeft {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes backgroundColorChange {
+            0% {
+                background-color: transparent; /* initial transparent background */
+            }
+            100% {
+                background-color: #ba1919; /* bright color */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="square-one.html">SQUARE ONE</a></li>
+                <li><a href="botanical-garden.html">HERBAL GARDEN</a></li>
+                <li><a href="sports-arena.html">SPORTS ARENA</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="ceed.html">CEED</a></li>
+                <li><a href="dispensary.html">HEALTHCARE</a></li>
+                <li><a href="pc.html">PLACEMENTS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>DISPENSARY</h1>
+            <p>Chitkara University's dispensary contributes to the overall well-being of its community, ensuring a healthy and supportive learning environment.</p>
+        </div>
+    </section>
+
+    <!-- Library Details Section -->
+    <section class="library-details">
+        <div class="section-content">
+            <h2>Services offered at the Dispensary:</h2>
+            <p>1. Consultation with doctors.</p>
+            <p>2. Basic medical check-ups.</p>
+            <p>3. Proper avaialabilty of medicines.</p>
+            <p>4. Consultation with doctors.</p>
+            <p>5. Avaialablity of Ambulance in case of Emergency.</p>
+        </div>
+    </section>
+    <section class="food-place">
+        
+        <div>
+            <img src="../IMAGES/d1.jpg" alt="Healthy Snacks">
+            <h3>DISPENSARY-AREA</h3>
+           </div>
+        <div>
+            <img src="../IMAGES/d2.jpg" alt="Global Cuisines">
+            <h3>CONSULTATION WITH DOCTOR</h3>
+           </div>
+        <div>
+            <img src="../IMAGES/d3.jpg" alt="Beverages & Smoothies">
+            <h3>DISEASED PATIENTS</h3>
+            </div>
+        <div>
+            <img src="../IMAGES/d4.jpg" alt="Healthy Snacks">
+            <h3>CLINIC</h3>
+            </div>
+        <div>
+            <img src="../IMAGES/d5.jpg" alt="Global Cuisines">
+            <h3>WAITING AREA</h3>
+            </div>
+        <div>
+            <img src="../IMAGES/d6.jpg" alt="Beverages & Smoothies">
+            <h3>SANITARY AREA</h3>
+            </div>
+    </section>
+
+    <!-- Library Collection Section -->
+    <section class="library-collection">
+        <div class="section-content">
+            <h2>Chitkara's Happiness Center</h2>
+            <div class="collection-item">
+                <h3>Books</h3>
+                <p>Our library has an extensive collection of textbooks, reference books, and academic resources across multiple disciplines including engineering, management, medical sciences, humanities, and more.</p>
+            </div>
+            <div class="collection-item">
+                <h3>Journals and Magazines</h3>
+                <p>The library subscribes to numerous national and international journals, covering a wide range of academic fields. From the latest technological advancements to current trends in business.</p>
+            </div>
+            <div class="collection-item">
+                <h3>Digital Resources</h3>
+                <p>Our digital library provides online access to thousands of research papers, e-books, and databases. With remote access available, students and faculty can conveniently access resources from anywhere, anytime.</p>
+            </div>
+        </div>
+    </section>
+    <section class="library-collection">
+        <div class="section-content">
+            <h2>Chitkara's Happiness Center</h2>
+            <div class="collection-item">
+                <h3> 1. Can You Write Your Way to Happiness?</h3>
+                <p>It is based on the idea that while we all have a personal narrative that shapes our view of the world and ourselves, our inner voice is not always smooth.
+
+                    By writing and then editing our own stories, we can change our perceptions of ourselves.</p>
+            </div>
+            <div class="collection-item">
+                <h3> 2. What daily habits increase your happiness?</h3>
+                <p>  Smile Smiling is circular  happy people smile more often, which releases more dopamine, and this makes them happier. ...
+                     Exercise regularly Exercise can prevent hypertension, boost heart health and immunity, and extend your life span..</p>
+            </div>
+            <div class="collection-item">
+                <h3> 3. How do you maintain a positive mindset?</h3>
+                <p> Focus on strengths and positive qualities
+                    Practice gratitude and self-compassion
+                    Shift attention away from negative thoughts</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="food-place">
+        
+        <div>
+            <img src="../IMAGES/h1.jpg" alt="Healthy Snacks">
+            <h3>HAPPINESS CENTRE</h3>
+            </div>
+        <div>
+            <img src="../IMAGES/h2.jpg" alt="Global Cuisines">
+            <h3>GOOD SMILE, GOOD DAY</h3>
+            </div>
+        <div>
+            <img src="../IMAGES/h3.jpg" alt="Beverages & Smoothies">
+            <h3>EXPLORE YOUR HAPPINESS</h3>
+           </div>
+        <div>
+            <img src="../IMAGES/h4.jpg" alt="Healthy Snacks">
+            <h3>WAY TO LIVE</h3>
+            </div>
+        <div>
+            <img src="../IMAGES/h5.jpg" alt="Global Cuisines">
+            <h3>HAPPINESS CLUB</h3>
+            </div>
+        <div>
+            <img src="../IMAGES/h6.jpg" alt="Beverages & Smoothies">
+            <h3>PATH TO BE HAPPY</h3>
+            </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Chitkara University | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Arena - Chitkara University</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #ba1919;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('') no-repeat center center/cover;
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ba1919;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color:#333;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 1s;
+        }
+
+        /* Arena Overview Section */
+        .arena-overview {
+            background-color: white;
+            padding: 50px 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 1.5s;
+        }
+
+        .arena-overview h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .arena-overview p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Sports Facilities Section */
+        .sports-facilities {
+            padding: 50px 20px;
+            background-color: #f7f7f7;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 2s;
+        }
+
+        .sports-facilities h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .sports-facilities .facility-item {
+            background-color: white;
+            margin: 20px 0;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 2.5s;
+        }
+
+        .sports-facilities .facility-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .sports-facilities .facility-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-align: left;
+            color: #333;
+        }
+
+        .sports-facilities .facility-item p {
+            font-size: 1rem;
+            color: #777;
+            text-align: left;
+        }
+
+        /* Photo Gallery Section */
+        .photo-gallery {
+            padding: 50px 20px;
+            background-color: white;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 3s;
+        }
+
+        .photo-gallery h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }  
+        /* Footer Section */
+        footer {
+            background-color: #ba1919;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .food-place {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .food-place div {
+            width: 29%;
+            background-color: #fff;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .food-place div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .food-place img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .food-place h3 {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .food-place p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .sports-facilities .facility-item {
+                margin: 10px 0;
+            }
+
+            .sports-facilities .facility-item h3 {
+                font-size: 1.5rem;
+            }
+
+            .sports-facilities .facility-item p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="square-one.html">SQUARE ONE</a></li>
+                <li><a href="botanical-garden.html">HERBAL GARDEN</a></li>
+                <li><a href="sports-arena.html">SPORTS ARENA</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="ceed.html">CEED</a></li>
+                <li><a href="dispensary.html">HEALTHCARE</a></li>
+                <li><a href="pc.html">PLACEMENTS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>CEED</h1>
+            <p>The Center for Entrepreneurship Education & Development at Chitkara University is a beacon for innovation and startup culture.</p>
+        </div>
+    </section>
+
+    <!-- Arena Overview Section -->
+    <section class="arena-overview">
+        <div class="section-content">
+            <h2 style="text-decoration: underline;"># START-UP</h2>
+            <p>CEED is actively scripting success stories by steering the innovation journey of over 500 startups, enabling them to scale up faster and create business value</p>
+            <p>Ceed is completely focussed on bringing Trailblazers in various domains for Providing valuable assistance and insights to our entrepreneurs.</p>
+            </div>
+    </section>
+
+    <section class="food-place">
+        
+        <div>
+            <img src="../IMAGES/ceed1.jpg" alt="Healthy Snacks">
+            <h1>EXPLORE HUB</h1>
+            <p>We connect our cohort members with corporate investors and venture capitalists through our Demo days and other social events.</p>
+           </div>
+        <div>
+            <img src="../IMAGES/ceed2.jpg" alt="Global Cuisines">
+            <h1>OFFICE</h1>
+            <p>We work with a select group of startups in each cohort, providing them with 1:1 hands-on mentoring from successful entrepreneurs and seasoned industry experts.</p>
+             </div>
+        <div>
+            <img src="../IMAGES/ceed3.jpg" alt="Beverages & Smoothies">
+            <h1>STARTUP DISCUSSION</h1>
+            <p>We conduct workshops covering all aspects of a startup’s journey to equip entrepreneurs with the knowledge and tools needed to successfully launch and run their businesses.</p>
+           </div>
+        <div>
+            <img src="../IMAGES/ceed4.jpg" alt="Healthy Snacks">
+            
+           </div>
+        <div>
+            <img src="../IMAGES/ceed5.jpg" alt="Global Cuisines">
+           
+            </div>
+        <div>
+            <img src="../IMAGES/ceed6.jpg" alt="Beverages & Smoothies">
+            
+           </div>
+    </section>
+
+    <!-- Sports Facilities Section -->
+    <section class="sports-facilities">
+        <div class="section-content">
+            <h2 style="text-decoration: underline;">Startup Ideas & Plannings</h2>
+            <div class="facility-item">
+                <h3>1. Which businesses would be best for men?</h3>
+                <p>Men definitely influence the direction of business, and it’s that much true. You can see that male founders are thriving, whether you’re quickly scrolling through a list of the best men’s online business ideas or looking for business ideas for men working from home.</p>
+            </div>
+            <div class="facility-item">
+                <h3>2.How do I determine my startup costs and other expenses?</h3>
+               <p>It is wise to find out what startup costs you will incur before starting the business. Many a budding entrepreneur takes his or her life savings, or will borrow on the equity on their home before figuring these financial factors, only to find that they don’t have enough money. There are many web sites and other resources (including SCORE offices and Business Information Centers) that provide guidelines and worksheets to help determine costs for your business.</p>
+            </div>
+            <div class="facility-item">
+                <h3>3.How can I obtain cash to maintain and grow my business?</h3>
+               <p>Develop a positive business relationship with your bank. Seek your banker’s advice even at times where you are not seeking funds. You may find that every time you go to your bank you speak to a different loan officer, so you should know them all.When the loan officer gets a promotion, you must start all over again with another person</p>
+             </div>
+        </div>
+    </section>
+    
+<!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Chitkara University | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

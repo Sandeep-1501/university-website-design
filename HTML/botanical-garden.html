@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botanical Garden - Chitkara University</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #ba1919;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('hero-image.jpg') no-repeat center center/cover;
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #ba1919;
+            margin-bottom: 20px;
+            animation: slideInFromLeft 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Garden Details Section */
+        .garden-details {
+            background-color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .garden-details h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+            animation: slideInFromLeft 1.5s ease-out;
+        }
+
+        .garden-details p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 50px 20px;
+            background-color: #f7f7f7;
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: slideInFromLeft 1.5s ease-out;
+        }
+
+        .features .feature-item {
+            margin: 20px;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .features .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .features .feature-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .features .feature-item p {
+            font-size: 1rem;
+            color: #777;
+        }
+        /* Testimonials Section */
+        .testimonials {
+            background-color: white;
+            padding: 50px 20px;
+        }
+        .testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: slideInFromLeft 1.5s ease-out;
+        }
+
+        .testimonials blockquote {
+            font-size: 1.2rem;
+            color: #555;
+            border-left: 5px solid #4CAF50;
+            padding-left: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            font-style: italic;
+        }
+
+        .testimonials strong {
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ba1919;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .food-place {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .food-place div {
+            width: 29%;
+            background-color:#ddd;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .food-place div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .food-place img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .food-place h3 {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .food-place p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .features .feature-item {
+                margin: 10px 0;
+            }
+
+            .testimonials blockquote {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="square-one.html">SQUARE ONE</a></li>
+                <li><a href="botanical-garden.html">HERBAL GARDEN</a></li>
+                <li><a href="sports-arena.html">SPORTS ARENA</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="ceed.html">CEED</a></li>
+                <li><a href="dispensary.html">HEALTHCARE</a></li>
+                <li><a href="pc.html">PLACEMENTS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Herbal Garden at Chitkara University</h1>
+            <p>Discover the vibrant flora and serene environment of our Botanical Garden, an essential part of our campus that provides a peaceful retreat for students and visitors alike.</p>
+        </div>
+    </section>
+
+    <!-- Garden Details Section -->
+    <section class="garden-details">
+        <div class="section-content">
+            <h2 style="text-decoration: underline;">About the Herbal Garden</h2>
+            <p>The Herbal Garden at Chitkara University is a green haven on campus, offering a diverse collection of plants, flowers, and trees. It serves as both an educational space and a sanctuary for relaxation and tranquility. Spanning over several acres, the garden is home to various species of plants, including tropical, medicinal, ornamental, and native plants. The garden is maintained with care to promote environmental sustainability and conservation awareness among students.</p>
+
+            <p>The garden is not only a beautiful spot for nature lovers but also a venue for various academic activities and research, especially in the fields of environmental science and botany. The garden hosts seasonal blooms and showcases different types of plants that highlight the rich biodiversity of the region.</p>
+        </div>
+    </section>
+    <!-- Image Gallery Section -->
+    <section class="food-place">
+        <div>
+            <img src="../IMAGES/g1.jpg" alt="Healthy Snacks">
+            <h3>NIRGUNDI</h3>
+           <p>Nirgundi, often referred to as Vitex negundo in botanical terms, is a prominent herbal remedy deeply rooted in Ayurvedic medicine. This time-honored botanical treasure has been cherished for centuries due to its diverse therapeutic properties and holistic approach to healing.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g2.jpg" alt="Global Cuisines">
+            <h3>STEVIA</h3>
+           <p>The plant Stevia rebaudiana has been used for centuries by the Guaraní peoples of South America, who called it "sweet herb". The leaves have been used traditionally for hundreds of years in both Paraguay and Brazil to sweeten local teas, and as a "sweet treat".</p> 
+        </div>
+        <div>
+            <img src="../IMAGES/g3.jpg" alt="Beverages & Smoothies">
+            <h3>PATHARCHATTA</h3>
+            <p>Patharchatta, also known as kalanchoe, is a perennial succulent plant widely grown in India. It is commonly known as an ‘air plant,’ as it has tall hollow stems. Kalanchoe has bell-like pendulous flowers and dark fleshy green leaves. Patharchatta is grown in temperate regions of Asia.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g4.jpg" alt="Healthy Snacks">
+            <h3>VIDHARA</h3>
+            <p>Vidhara with its Latin name Argyreia speciosa is a herb that has been scientifically proven to treat cuts, wounds, internal bleeding, rheumatism, ulcers and Gangrene. This plant is also called Elephant creeper. The roots, the leaves and the seeds of this plant are used for a number of medicinal benefits.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g5.jpg" alt="Global Cuisines">
+            <h3>BHANG</h3>
+            <p>Bhang is an edible cannabis-based product made from the leaves, stems, and flowers of the female cannabis sativa plant. It is an Ayurvedic remedy prescribed for ailments such as nausea, pain, insomnia, anxiety, and digestive issues. You can find it in Indian bhang shops, distributed at Hindu festivals, and you can use it while cooking.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g6.jpg" alt="Beverages & Smoothies">
+            <h3>ALLSPICE</h3>
+            <p>Allspice is the dried, unripened berry of the myrtle pepper tree, or pimento, which is native to Jamaica and much of Central America. The berries are briefly fermented, then sun-dried until brown. Often mistaken for a blend of spices, allspice is a single-ingredient seasoning with loads of unique flavor.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g7.jpg" alt="Healthy Snacks">
+            <h3>GWARPATHA</h3>
+            <p>This plant has almost 325 types of species available worldwide. All aloe plants vary in size from each other.but all the aloe has thick spiky leaves. There was a story related to aloe with Alexander the Great.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g8.jpg" alt="Global Cuisines">
+            <h3>HARI ELACHI</h3>
+            <p>Elaichi or cardamom is a spice made from the seeds of two different species in the family Zingiberaceae. Native to the mountainous forests of southwest India, this spice became a staple ingredient in cuisine, with its use dating back at least 4,000 years. </p>
+        </div>
+        <div>
+            <img src="../IMAGES/g9.jpg" alt="Beverages & Smoothies">
+            <h3>KALA BANSA</h3>
+           <p>Barleria prionitis is a shrub in the family Acanthaceae, native to Island and Mainland Southeast Asia, China, the Indian Subcontinent, the Arabian Peninsula and northeastern Africa. It is widely spread as an ornamental and weed, occurring in naturalised populations around the world.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g10.jpg" alt="Beverages & Smoothies">
+            <h3>DALCHINI</h3>
+           <p>Dalchini is an evergreen tropical tree that hardly reaches to height more than 30 feet and is Bushy. Leaves of this plant are deeply veined and ovate. The leaves are dark green in color below. The flowers of this plant are small and yellowish to white colored with unpleasant odor and usually grow in bunches.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g11.jpg" alt="Beverages & Smoothies">
+            <h3>BHARINGRAJ</h3>
+            <p>Bhringraj is creeping herb about 3mt in height. It is annual, erect and branched herb often rooting at nodes. This herb has white colored flowers with long stalk is placed on short, flat and rounded stem. Leaves are opposite, sessile and lance shaped. Well-developed roots of this plant are cylindrical and grayish in color.</p>
+        </div>
+        <div>
+            <img src="../IMAGES/g12.jpg" alt="Beverages & Smoothies">
+            <h3>SHURBS</h3>
+            <p>A shrub or bush is a small-to-medium-sized perennial woody plant. Unlike herbaceous plants, shrubs have persistent woody stems above the ground. Shrubs can be either deciduous or evergreen. They are distinguished from trees by their multiple stems and shorter height, less than 6–10m or 20–33 ft tall.</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-content">
+            <h2 style="text-decoration: underline;">Features of the Herbal Garden</h2>
+            <div class="feature-item">
+                <h3>Flora Diversity</h3>
+                <p>The garden boasts a wide variety of plant species, from native trees and shrubs to rare tropical plants, making it a living museum of plant biodiversity.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Educational Value</h3>
+                <p>It serves as an open-air classroom for students, particularly those studying environmental science, agriculture, and conservation.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Research Opportunities</h3>
+                <p>Our herbal garden is used by students and faculty alike for research and practical projects. It provides a living laboratory where students can study plant physiology, ecology, and environmental sustainability.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Relaxation and Education</h3>
+                <p>With its tranquil setting, the garden is the perfect spot for relaxation and rejuvenation. It also serves as an outdoor classroom where students can immerse themselves in nature while learning about various aspects of botany.</p>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-content">
+            <h2>What Students Say</h2>
+            <blockquote>
+                "The Herbal Garden is my go-to place when I need to take a break from studies. The natural beauty is so calming, and I often spend time there studying or just relaxing." - <strong>SAHIL RAO</strong>, Environmental Science Student
+            </blockquote>
+            <blockquote>
+                "As a student in the botany department, I find the garden to be an invaluable resource for my research. It's not just a garden, but a living laboratory!" - <strong>SANDEEP SINGH</strong>, Botany Student
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Chitkara University | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
